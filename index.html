@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <link rel="stylesheet" href="stylesheet.css">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<nav class="topbar">
+
+    <!-- Logo -->
+    <div class="logo">
+        <img src="umb-logo.png" alt="UMB Exchange Logo">
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./sell.html" class="sell-btn">Sell a Book</a>
+        <a href="./messages.html">Messages</a>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+
+    <input 
+        type="text" 
+        id="courseSearch" 
+        placeholder="Search by course (ex: CS210)"
+        autocomplete="off"
+    >
+
+    <button onclick="searchCourse()">Search</button>
+
+    <!-- Suggestions dropdown -->
+    <div id="suggestions"></div>
+
+</div>
+
+</nav>
+
+<main>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Buy & Sell Textbooks at UMB</h1>
+        <p>Connect with fellow UMass Boston students and save money on course materials.</p>
+
+        <div class="hero-buttons">
+            <a href="./browse.html" class="primary-btn">Browse Books</a>
+            <a href="#" class="secondary-btn">Sell a Book</a>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works">
+
+    <div class="how-container">
+
+        <h2>How It Works</h2>
+
+        <div class="steps">
+
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Post Your Book</h3>
+                <p>Upload textbook details and set your price.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Chat Securely</h3>
+                <p>Message other UMB students directly.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Meet on Campus</h3>
+                <p>Exchange safely and complete your sale.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<script src="search.js"></script>
+
+</body>
+</html>

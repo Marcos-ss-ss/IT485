@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="stylesheet.css">
+    <title>Course Listings</title>
+</head>
+
+<body class="listings">
+    <nav class="topbar">
+        <!-- Logo -->
+         <div class="logo">
+        <img src="umb-logo.png" alt="UMB Exchange Logo">
+    </div>
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+            <a href="./index.html">Home</a>
+            <a href="./sell.html" class="sell-btn">Sell a Book</a>
+            <a href="./messages.html">Messages</a>
+        </div>
+        <!-- Search Bar -->
+        <div class="search-container">
+            <input type="text" placeholder="Search by course">
+            <button>Search</button>
+        </div>
+    </nav>
+<!-- THIS IS A PLACEHOLDER FOR WHAT THE PAGE WILL LOOK LIKE, EVENTUALLY WILL BE REPLACED BY DATABASE INFO-->
+    <h2 id="course-title"></h2>
+
+    <div id="listings-container">
+
+      <div class="listing-card" data-course="CS105">
+    <h4>Computer Concepts Textbook</h4>
+    <div class="listing-price">$35</div>
+    <p class="listing-condition">Like New</p>
+    <a href="#" class="contact-btn">Contact Seller</a>
+</div>
+
+<div class="listing-card" data-course="CS105">
+    <h4>Intro to Computing Workbook</h4>
+    <div class="listing-price">$20</div>
+    <p class="listing-condition">Used</p>
+    <a href="#" class="contact-btn">Contact Seller</a>
+</div>
+
+    </div>
+<!-- JAVASCRIPT -->
+    <script>
+    const params = new URLSearchParams(window.location.search);
+    const course = params.get("course");
+
+    const title = document.getElementById("course-title");
+    title.textContent = "Listings for " + course;
+
+    const listings = document.querySelectorAll(".listing-card");
+    let visibleCount = 0;
+
+    listings.forEach(card => {
+        if (card.dataset.course !== course) {
+            card.style.display = "none";
+        } else {
+            visibleCount++;
+        }
+    });
+
+    if (visibleCount === 0) {
+        document.getElementById("listings-container").innerHTML =
+            "<p style='text-align:center; font-size:18px; color:#64748b;'>No listings yet for this course.</p>";
+    }
+</script>
+
+</body>
+</html>
